@@ -15,12 +15,14 @@ class SecurityHeaders
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
         $response->headers->set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+        $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        $response->headers->set(
+            'Content-Security-Policy',
+            "default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none';"
+        );
 
-        // Allow same-origin framing for card preview iframes in the editor
-        if ($request->is('c/*') || $request->is('client/cards/*/preview') || $request->is('admin/templates/*/preview')) {
-            $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
-        } else {
-            $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
+        if (app()->environment('production') && $request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
         return $response;

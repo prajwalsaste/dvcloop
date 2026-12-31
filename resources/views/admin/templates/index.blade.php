@@ -14,7 +14,7 @@
                 <p>{{ $tpl->description }}</p>
                 <div class="muted" style="font-size:12px;">Used by <strong>{{ $tpl->cards_count }}</strong> card(s)</div>
                 <div class="row">
-                    <a href="{{ url('/c/' . ($tpl->key === 'prestige' ? 'aarav-mehta' : 'aarav-mehta-' . $tpl->key)) }}" target="_blank" class="btn btn-secondary btn-sm">Demo Preview</a>
+                    <a href="{{ url('/c/' . ($tpl->key === 'prestige' ? 'aarav-mehta' : 'aarav-mehta-' . $tpl->key)) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Demo Preview</a>
                     <form action="{{ route('admin.templates.toggle', $tpl) }}" method="POST">
                         @csrf @method('PATCH')
                         <button type="submit" class="btn btn-secondary btn-sm">{{ $tpl->is_active ? 'Disable' : 'Enable' }}</button>

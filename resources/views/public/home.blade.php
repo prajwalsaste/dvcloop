@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>TapLoop Cards — Digital Visiting Cards &amp; NFC Smart Links</title>
+    <title>{{ config('app.name', 'Socialoop') }} — Digital Visiting Cards &amp; NFC Smart Links</title>
     <meta name="description" content="Multi-tenant Digital Visiting Card and NFC Smart Link platform. Three handcrafted templates, permanent NFC URLs, QR codes, and real-time analytics.">
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/app.css">
@@ -11,8 +11,8 @@
 <body>
 <header class="lp-nav">
     <a href="/" class="panel-brand" style="padding:0;">
-        <span class="panel-brand-mark">T</span>
-        <span>TapLoop Cards</span>
+        <span class="panel-brand-mark">{{ strtoupper(substr(config('app.name', 'Socialoop'), 0, 1)) }}</span>
+        <span>{{ config('app.name', 'Socialoop') }}</span>
     </a>
     <div class="row">
         <a href="#templates" class="btn btn-secondary btn-sm">Templates</a>
@@ -114,7 +114,9 @@
 </main>
 
 <footer class="lp-footer">
-    &copy; {{ date('Y') }} TapLoop Cards. Built for fast mobile NFC taps and QR scans.
+    &copy; {{ date('Y') }} {{ config('app.name', 'Socialoop') }}. Built for fast mobile NFC taps and QR scans.
+    · <a href="{{ route('privacy') }}">Privacy Policy</a>
+    · <a href="{{ route('terms') }}">Terms of Use</a>
 </footer>
 </body>
 </html>

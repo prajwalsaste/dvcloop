@@ -4,9 +4,9 @@
     @if($isAdmin)
         <a href="{{ route('admin.clients.index') }}" class="btn btn-secondary btn-sm">← Back to Clients</a>
     @endif
-    <a href="{{ route('client.cards.preview', ['card' => $card->id, 'draft' => 1]) }}" target="_blank" class="btn btn-secondary btn-sm">Preview Card</a>
+    <a href="{{ route('client.cards.preview', ['card' => $card->id, 'draft' => 1]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Preview Card</a>
     @if($card->status === 'PUBLISHED')
-        <a href="{{ $card->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm"><x-icon name="external" class="icon-sm" /> View Live Card</a>
+        <a href="{{ $card->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><x-icon name="external" class="icon-sm" /> View Live Card</a>
     @endif
     <button type="submit" form="card-editor-form" name="action" value="publish" class="btn btn-primary btn-sm"><x-icon name="check" class="icon-sm" /> Publish Card</button>
 @endsection
@@ -456,10 +456,10 @@
             {{-- Sticky Primary Action Bar --}}
             <div class="editor-sticky-bar">
                 <button type="submit" name="action" value="save_draft" class="btn btn-secondary">Save Changes</button>
-                <a href="{{ route('client.cards.preview', ['card' => $card->id, 'draft' => 1]) }}" target="_blank" class="btn btn-secondary">Preview Card</a>
+                <a href="{{ route('client.cards.preview', ['card' => $card->id, 'draft' => 1]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Preview Card</a>
                 <button type="submit" name="action" value="publish" class="btn btn-primary">Publish Card</button>
                 @if($card->status === 'PUBLISHED')
-                    <a href="{{ $card->publicUrl() }}" target="_blank" class="btn btn-dark">View Live Card</a>
+                    <a href="{{ $card->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-dark">View Live Card</a>
                 @endif
             </div>
         </form>

@@ -16,6 +16,16 @@ class ExampleTest extends TestCase
 
         $response = $this->get('/');
 
-        $response->assertStatus(200)->assertSee('TapLoop Cards');
+        $response->assertStatus(200)
+            ->assertSee(config('app.name', 'Socialoop'))
+            ->assertSee('Privacy Policy')
+            ->assertSee('Terms of Use')
+            ->assertHeader('X-Content-Type-Options', 'nosniff')
+            ->assertHeader('X-Frame-Options', 'SAMEORIGIN')
+            ->assertHeader('Content-Security-Policy');
+
+        $this->get('/privacy')->assertStatus(200)->assertSee('Privacy Policy');
+        $this->get('/terms')->assertStatus(200)->assertSee('Terms of Use');
+        $this->get('/login')->assertStatus(200)->assertSee('Client &amp; Admin Portal', false);
     }
 }

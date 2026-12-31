@@ -22,7 +22,7 @@
                 <div class="row mt-1">
                     <a href="{{ route('client.cards.edit', $c) }}" class="btn btn-primary btn-sm"><x-icon name="edit" class="icon-sm" /> Edit Card</a>
                     @if($c->status === 'PUBLISHED')
-                        <a href="{{ $c->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm"><x-icon name="external" class="icon-sm" /> Open</a>
+                        <a href="{{ $c->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm"><x-icon name="external" class="icon-sm" /> Open</a>
                     @endif
                 </div>
             </div>

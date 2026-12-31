@@ -24,7 +24,7 @@
                     <td><span class="badge {{ $c->status === 'PUBLISHED' ? 'badge-ok' : 'badge-warn' }}">{{ $c->status }}</span></td>
                     <td style="text-align:right;white-space:nowrap;">
                         <a href="{{ route('client.cards.edit', $c) }}" class="btn btn-primary btn-sm">Edit Card</a>
-                        <a href="{{ $c->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm">View Live</a>
+                        <a href="{{ $c->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Live</a>
                         <form action="{{ route('admin.cards.status', $c) }}" method="POST" style="display:inline;">
                             @csrf @method('PATCH')
                             <button type="submit" class="btn btn-secondary btn-sm">{{ $c->status === 'PUBLISHED' ? 'Disable' : 'Enable' }}</button>

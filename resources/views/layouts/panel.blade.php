@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — TapLoop Cards</title>
+    <title>@yield('title', 'Dashboard') — {{ config('app.name', 'Socialoop') }}</title>
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/app.css">
     @stack('head')
@@ -17,8 +17,8 @@
     <div class="panel-backdrop" id="panel-backdrop"></div>
     <aside class="panel-sidebar" id="panel-sidebar" aria-label="Main navigation">
         <a href="{{ $isAdminArea ? route('admin.dashboard') : route('client.dashboard') }}" class="panel-brand">
-            <span class="panel-brand-mark">T</span>
-            <span>TapLoop Cards</span>
+            <span class="panel-brand-mark">{{ strtoupper(substr(config('app.name', 'Socialoop'), 0, 1)) }}</span>
+            <span>{{ config('app.name', 'Socialoop') }}</span>
         </a>
 
         <div class="panel-role-tag">{{ $isAdminArea ? 'Platform Admin' : 'Client Workspace' }}</div>

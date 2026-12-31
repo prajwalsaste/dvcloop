@@ -44,7 +44,7 @@
                 <p>{{ $tpl->description }}</p>
                 <div class="row mt-1">
                     @if($activeCard)
-                        <a href="{{ route('client.cards.preview', ['card' => $activeCard->id, 'template' => $tpl->key]) }}" target="_blank" class="btn btn-secondary btn-sm">Preview</a>
+                        <a href="{{ route('client.cards.preview', ['card' => $activeCard->id, 'template' => $tpl->key]) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Preview</a>
                         <form action="{{ route('client.cards.template', $activeCard) }}" method="POST">
                             @csrf
                             <input type="hidden" name="template_id" value="{{ $tpl->id }}">
@@ -52,7 +52,7 @@
                             <button type="submit" class="btn {{ $isSelected ? 'btn-secondary' : 'btn-primary' }} btn-sm">{{ $isSelected ? 'Active' : 'Select Template' }}</button>
                         </form>
                     @else
-                        <a href="{{ url('/c/' . ($tpl->key === 'prestige' ? 'aarav-mehta' : 'aarav-mehta-' . $tpl->key)) }}" target="_blank" class="btn btn-secondary btn-sm">Live Sample</a>
+                        <a href="{{ url('/c/' . ($tpl->key === 'prestige' ? 'aarav-mehta' : 'aarav-mehta-' . $tpl->key)) }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live Sample</a>
                     @endif
                 </div>
             </div>

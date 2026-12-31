@@ -34,7 +34,7 @@
         </div>
         <div class="row">
             <a href="{{ route('client.cards.edit', $primaryCard) }}" class="btn btn-primary btn-sm">Edit Card</a>
-            <a href="{{ $primaryCard->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm">View Live Card</a>
+            <a href="{{ $primaryCard->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Live Card</a>
             <button type="button" class="btn btn-secondary btn-sm" data-copy="{{ $primaryCard->publicUrl() }}">Copy Link</button>
             <a href="{{ route('public.card.qr', ['slug' => $primaryCard->slug, 'format' => 'png', 'download' => 1]) }}" class="btn btn-secondary btn-sm">QR PNG</a>
             <a href="{{ route('public.card.qr', ['slug' => $primaryCard->slug, 'format' => 'svg', 'download' => 1]) }}" class="btn btn-secondary btn-sm">QR SVG</a>
@@ -103,7 +103,7 @@
                         <td><span class="badge {{ $c->status === 'PUBLISHED' ? 'badge-ok' : 'badge-warn' }}">{{ $c->status }}</span></td>
                         <td style="text-align:right;white-space:nowrap;">
                             <a href="{{ route('client.cards.edit', $c) }}" class="btn btn-primary btn-sm">Edit Card</a>
-                            <a href="{{ $c->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm">Live</a>
+                            <a href="{{ $c->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Live</a>
                         </td>
                     </tr>
                 @empty

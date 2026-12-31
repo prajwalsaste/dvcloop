@@ -11,6 +11,8 @@ use Illuminate\Support\Facades\Route;
 
 // Public Landing & Digital Visiting Cards
 Route::get('/', [PublicCardController::class, 'home'])->name('home');
+Route::view('/privacy', 'public.privacy')->name('privacy');
+Route::view('/terms', 'public.terms')->name('terms');
 
 Route::prefix('c')->group(function () {
     Route::get('/{slug}', [PublicCardController::class, 'show'])

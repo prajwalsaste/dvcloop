@@ -26,7 +26,7 @@
             <tbody>
             @forelse($links as $l)
                 <tr>
-                    <td class="mono"><a href="{{ $l->publicUrl() }}" target="_blank" style="color:var(--accent);font-weight:600;">/t/{{ $l->code }}</a></td>
+                    <td class="mono"><a href="{{ $l->publicUrl() }}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;">/t/{{ $l->code }}</a></td>
                     <td>{{ $l->tenant?->name }}</td>
                     <td><strong>{{ $l->label }}</strong><div class="muted" style="font-size:11px;">{{ $l->source_channel }}</div></td>
                     <td><span class="badge badge-accent">{{ $l->destination_type }}</span></td>

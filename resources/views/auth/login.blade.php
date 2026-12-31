@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign In — TapLoop Cards</title>
+    <title>Sign In — {{ config('app.name', 'Socialoop') }}</title>
     <link rel="stylesheet" href="/assets/css/fonts.css">
     <link rel="stylesheet" href="/assets/css/app.css">
 </head>
@@ -11,11 +11,11 @@
 <div class="auth-page">
     <div class="auth-box">
         <a href="{{ route('home') }}" class="panel-brand" style="padding:0;">
-            <span class="panel-brand-mark">T</span>
-            <span>TapLoop Cards</span>
+            <span class="panel-brand-mark">{{ strtoupper(substr(config('app.name', 'Socialoop'), 0, 1)) }}</span>
+            <span>{{ config('app.name', 'Socialoop') }}</span>
         </a>
-        <h1 class="auth-title">Sign in to your account</h1>
-        <p class="auth-sub">Manage digital visiting cards, NFC smart links, and analytics.</p>
+        <h1 class="auth-title">Client &amp; Admin Portal</h1>
+        <p class="auth-sub">Authorized account sign-in for managing {{ config('app.name', 'Socialoop') }} digital visiting cards and NFC smart links.</p>
 
         @if(session('status'))
             <div class="alert alert-ok">{{ session('status') }}</div>
@@ -42,6 +42,10 @@
             </div>
             <button type="submit" class="btn btn-primary btn-block" style="min-height:42px;">Sign In</button>
         </form>
+        <p style="margin:14px 0 0;font-size:12px;text-align:center;color:var(--text-muted);">
+            Visitors do not need to sign in to view a public visiting card.
+            <br><a href="{{ route('privacy') }}">Privacy Policy</a> · <a href="{{ route('terms') }}">Terms of Use</a>
+        </p>
     </div>
 </div>
 </body>

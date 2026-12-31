@@ -57,7 +57,7 @@
                     @if($primaryCard)
                         <a href="{{ route('client.cards.edit', $primaryCard) }}" class="btn btn-primary btn-sm">Edit Card</a>
                         @if($primaryCard->status === 'PUBLISHED')
-                            <a href="{{ $primaryCard->publicUrl() }}" target="_blank" class="btn btn-secondary btn-sm">View Live Card</a>
+                            <a href="{{ $primaryCard->publicUrl() }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View Live Card</a>
                         @endif
                         <button type="button" class="btn btn-secondary btn-sm" data-copy="{{ $primaryCard->publicUrl() }}">Copy Card Link</button>
                         <a href="{{ route('public.card.qr', ['slug' => $primaryCard->slug, 'format' => 'png', 'download' => 1]) }}" class="btn btn-secondary btn-sm">Download QR</a>

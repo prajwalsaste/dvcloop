@@ -1,2 +1,9 @@
 User-agent: *
-Disallow:
+Disallow: /admin/
+Disallow: /client/
+Disallow: /login
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /storage/
+Allow: /
+Allow: /c/
