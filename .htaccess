@@ -1,0 +1,34 @@
+# Root .htaccess for InfinityFree / shared hosting where document root is fixed to htdocs/
+# Official guide: https://forum.infinityfree.com/t/how-to-install-a-laravel-site-on-infinityfree/118578
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block dotfiles (.env, .git, .htaccess, etc.) except Let's Encrypt /.well-known/
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+    # Block direct HTTP access to private Laravel directories
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor)(/|$) - [F,L,NC]
+    RewriteRule ^storage/(app|framework|logs)(/|$) - [F,L,NC]
+
+    # Block sensitive root files and backups
+    RewriteRule ^(artisan|composer\.(json|lock)|phpunit\.xml|package(-lock)?\.json|.*\.md|.*\.sqlite.*|.*\.sql|.*\.log|.*\.bak|.*\.zip)$ - [F,L,NC]
+
+    # Forward all remaining requests (including /storage/tenants/... images) into public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<IfModule mod_negotiation.c>
+    Options -MultiViews -Indexes
+</IfModule>
+
+# Fallback deny rules even if mod_rewrite is disabled
+<FilesMatch "(^\.env|^\.git|^\.user\.ini|composer\.(json|lock)|artisan|phpunit\.xml|\.sqlite|\.sql|\.log|\.bak|\.zip)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,67 +1,87 @@
-# Deploying TapLoop Cards on InfinityFree Hosting
+# Deploying Socialoop / DVCLoop on InfinityFree Hosting
 
-> **Important Compatibility Check First:**
-> Laravel 13 requires **PHP 8.3+ / 8.4** with `pdo_mysql`, `gd` (WebP), `mbstring`, `openssl`, `intl`, `fileinfo`, `xml`, `ctype`, `tokenizer`, and `zip`.
-> Before uploading, confirm in your InfinityFree **VistaPanel → Select PHP Version** that your account supports **PHP 8.3/8.4**. If InfinityFree only offers an older PHP version on your account tier, Laravel 13 will not boot on that plan — use a host offering PHP 8.4 (e.g., Hostinger, Namecheap, or a low-cost VPS).
+> **Official InfinityFree Laravel Guide:**
+> https://forum.infinityfree.com/t/how-to-install-a-laravel-site-on-infinityfree/118578
 
-## 1. Build Production `vendor/` Locally (No SSH Needed on InfinityFree)
+## 1. Compatibility & Hosting Limits Checked
 
-Run this in a **separate clean deployment folder** (do not commit `vendor/` to Git):
+- **PHP Version:** Laravel 13 requires **PHP 8.3+** (PHP 8.4 recommended). Select PHP 8.3 or 8.4 in **InfinityFree Client Area → Account → Control Panel (VistaPanel) → Select PHP Version**.
+- **Required Extensions:** `pdo_mysql`, `gd` (WebP support), `mbstring`, `openssl`, `intl`, `fileinfo`, `xml`, `ctype`, `tokenizer`.
+- **File Size Limits:** InfinityFree enforces a **1 MB limit per `.php`/`.html`/`.js` file** and **10 MB max for other files**.
+- **Inode Limit:** Free accounts cap total files + folders at **30,000 inodes**.
+- **No SSH / Composer / Node / Redis / Cron:** Dependencies are built locally via `composer install --no-dev`; sessions and cache use `file`; queues use `sync`.
 
-```bash
-composer install --no-dev --optimize-autoloader --no-interaction
+## 2. Directory Layout (`htdocs/`)
+
+InfinityFree fixes the document root to `htdocs/`. Upload the prepared deployment folder contents directly into `htdocs/`:
+
+```
+htdocs/
+├── .htaccess          (routes all requests into public/, blocks private folders & dotfiles)
+├── .env               (production config, blocked from HTTP access)
+├── app/               (blocked)
+├── bootstrap/         (blocked)
+├── config/            (blocked)
+├── database/          (blocked)
+├── resources/         (blocked)
+├── routes/            (blocked)
+├── storage/           (private storage/framework/logs blocked)
+├── vendor/            (production --no-dev packages, blocked)
+└── public/
+    ├── .htaccess      (front controller, security headers, gzip, caching)
+    ├── index.php
+    ├── assets/
+    └── storage/       (REAL directory — NO symlink needed! holds uploaded WebP images)
 ```
 
-## 2. Database Setup (phpMyAdmin)
+## 3. Zero-Symlink Image Uploads
 
-1. Create a MySQL database inside InfinityFree **MySQL Databases**.
-2. Open **phpMyAdmin** and import the sanitized SQL file generated separately from Git (`taploop_infinityfree_schema_and_catalog.sql`).
-   - It creates all required tables (`utf8mb4_unicode_ci`, InnoDB) and seeds **only** the 3 templates (`prestige`, `elite`, `nova`), 3 default plans, and platform settings.
-   - It contains **zero demo accounts, zero passwords, and zero private client records**.
-3. Create your real Super Admin user securely (generate a bcrypt hash with `php -r "echo password_hash('YOUR_STRONG_PASSWORD', PASSWORD_BCRYPT);"` locally and run one `INSERT` in phpMyAdmin).
+`config/filesystems.php` sets the `public` disk root directly to `public_path('storage')`, so InfinityFree serves uploaded profile photos, logos, and service images directly via Apache without requiring `symlink()` or `php artisan storage:link`.
 
-## 3. Recommended File Placement
+Script execution inside `public/storage/` is blocked by both `public/.htaccess` and `public/storage/.htaccess`.
 
-InfinityFree forces web traffic through `htdocs/`. Prefer putting private Laravel files **outside** `htdocs/` if allowed, or keep them strictly protected:
+## 4. Database Setup (phpMyAdmin)
 
-- **Option A (preferred if host allows):** Put `app/`, `bootstrap/`, `config/`, `database/`, `resources/`, `routes/`, `storage/`, `vendor/`, `.env` in the parent directory of `htdocs/`, and upload the contents of `public/` into `htdocs/`. Update paths in `htdocs/index.php` (`../vendor/autoload.php`, `../bootstrap/app.php`).
-- **Option B (single `htdocs/` only):** Upload project into `htdocs/` and place a root `htdocs/.htaccess` that denies direct access to `.env`, `app/`, `bootstrap/`, `config/`, `database/`, `resources/`, `routes/`, `storage/`, `vendor/`, `artisan`, and internally rewrites all traffic to `public/`.
+1. Open **InfinityFree Control Panel → MySQL Databases** and confirm your database (`if0_43813397_dvcloop`) exists.
+2. Open **phpMyAdmin** for that database.
+3. Click **Import**, select the sanitized SQL file (`if0_43813397_dvcloop.sql`), and click **Go**.
+   - It contains no `CREATE DATABASE`, `USE`, `DEFINER`, or privileged statements.
+   - Transient/private tables (`sessions`, `cache`, `enquiries`, `audit_logs`) are excluded.
 
-## 4. Production `.env` Settings
+## 5. Production `.env` Settings
 
 ```env
-APP_NAME="TapLoop Cards"
+APP_NAME=Socialoop
 APP_ENV=production
-APP_KEY=base64:GENERATE_WITH_php_artisan_key_generate_show
+APP_KEY=base64:YOUR_PRODUCTION_KEY
 APP_DEBUG=false
-APP_URL=https://yourdomain.infinityfreeapp.com
+APP_URL=https://socialoop.infinityfreeapp.com
 
 LOG_CHANNEL=daily
 LOG_DAILY_DAYS=14
 LOG_LEVEL=warning
 
 DB_CONNECTION=mysql
-DB_HOST=sqlXXX.infinityfree.com
+DB_HOST=sql300.infinityfree.com
 DB_PORT=3306
-DB_DATABASE=if0_XXXXXXX_taploop
-DB_USERNAME=if0_XXXXXXX
-DB_PASSWORD=YOUR_DB_PASSWORD
+DB_DATABASE=if0_43813397_dvcloop
+DB_USERNAME=if0_43813397
+DB_PASSWORD=REPLACE_WITH_INFINITYFREE_DB_PASSWORD
 
 SESSION_DRIVER=file
 SESSION_SECURE_COOKIE=true
 SESSION_HTTP_ONLY=true
 SESSION_SAME_SITE=lax
 
-CACHE_STORE=file
 FILESYSTEM_DISK=public
+QUEUE_CONNECTION=sync
+CACHE_STORE=file
+MAIL_MAILER=log
 ```
 
-## 5. Handling Uploaded Images Without `symlink()`
+## 6. Post-Upload Checklist
 
-InfinityFree disables PHP `symlink()` / `exec()`. Ensure `htdocs/storage` is writable (`755`) and configure uploads or place `public/storage` as a real directory if symlink is unavailable (update `FILESYSTEM_DISK` root or copy `storage/app/public` cleanly when migrating existing images).
-
-## 6. InfinityFree Limits to Keep in Mind
-
-- Daily hits & inode (file count) limits apply; `vendor/` + Laravel source is lightweight (~25–30 MB without dev deps).
-- InfinityFree may block external outbound requests (SMTP / cURL), so keep `MAIL_MAILER=log` or use direct WhatsApp/Email client-side enquiry links (already implemented!).
-- Always enable **SSL (HTTPS)** via InfinityFree Free SSL so Clipboard API, Web Share API, and secure session cookies work properly on mobile phones.
+1. Enable **Free SSL** in InfinityFree for `socialoop.infinityfreeapp.com` so HTTPS, `SESSION_SECURE_COOKIE=true`, Web Share API, and Clipboard API work.
+2. Confirm `/ .env`, `/vendor/autoload.php`, and `/storage/logs/laravel.log` return **403 Forbidden**.
+3. Confirm `/`, `/c/aarav-mehta`, `/c/prajwal-saste`, and `/login` load cleanly over HTTPS.
+4. Change default demo/admin passwords immediately after first login on the live domain.
