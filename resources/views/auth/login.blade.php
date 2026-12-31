@@ -14,8 +14,8 @@
             <span class="panel-brand-mark">{{ strtoupper(substr(config('app.name', 'Socialoop'), 0, 1)) }}</span>
             <span>{{ config('app.name', 'Socialoop') }}</span>
         </a>
-        <h1 class="auth-title">Client &amp; Admin Portal</h1>
-        <p class="auth-sub">Authorized account sign-in for managing {{ config('app.name', 'Socialoop') }} digital visiting cards and NFC smart links.</p>
+        <h1 class="auth-title">Super Admin Portal</h1>
+        <p class="auth-sub">Restricted sign-in for authorized {{ config('app.name', 'Socialoop') }} Super Admin accounts only. Client login is disabled.</p>
 
         @if(session('status'))
             <div class="alert alert-ok">{{ session('status') }}</div>
@@ -43,7 +43,7 @@
             <button type="submit" class="btn btn-primary btn-block" style="min-height:42px;">Sign In</button>
         </form>
         <p style="margin:14px 0 0;font-size:12px;text-align:center;color:var(--text-muted);">
-            Visitors do not need to sign in to view a public visiting card.
+            Public visitors and clients do not sign in on this page.
             <br><a href="{{ route('privacy') }}">Privacy Policy</a> · <a href="{{ route('terms') }}">Terms of Use</a>
         </p>
     </div>

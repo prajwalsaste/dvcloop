@@ -26,6 +26,6 @@ class ExampleTest extends TestCase
 
         $this->get('/privacy')->assertStatus(200)->assertSee('Privacy Policy');
         $this->get('/terms')->assertStatus(200)->assertSee('Terms of Use');
-        $this->get('/login')->assertStatus(200)->assertSee('Client &amp; Admin Portal', false);
+        $this->get('/login')->assertStatus(200)->assertSee('Super Admin Portal');
     }
 }

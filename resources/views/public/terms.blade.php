@@ -25,7 +25,7 @@
         <p style="margin:0;"><strong>Platform Purpose:</strong> {{ config('app.name', 'Socialoop') }} provides digital visiting cards, QR codes, and permanent NFC smart links for businesses to share their own verified contact information.</p>
         <p style="margin:0;"><strong>Acceptable Use:</strong> Clients may publish only legitimate business details, images they are authorized to use, and safe HTTPS/HTTP destination URLs. Phishing, impersonation, malware, deceptive redirects, or misleading links are strictly prohibited and result in immediate suspension.</p>
         <p style="margin:0;"><strong>External Links:</strong> Cards may link to third-party services such as WhatsApp, Instagram, LinkedIn, GitHub, YouTube, Google Maps, or Google Reviews. Those destinations are governed by their respective platforms' terms and privacy policies.</p>
-        <p style="margin:0;"><strong>Account Access:</strong> Portal login is restricted to registered business clients and authorized platform administrators managing their visiting cards.</p>
+        <p style="margin:0;"><strong>Account Access:</strong> Portal login is strictly restricted to authorized Super Admin accounts managing digital visiting cards, NFC smart links, and subscriptions. Client self-service login is disabled.</p>
     </div>
 </main>
 <footer class="lp-footer">

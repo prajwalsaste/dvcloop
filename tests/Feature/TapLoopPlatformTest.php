@@ -108,11 +108,15 @@ class TapLoopPlatformTest extends TestCase
         $this->get('/admin')->assertOk()->assertSee('Admin Dashboard');
         $this->post('/logout');
 
+        // Client login must remain disabled (Super Admin portal only)
         [, $clientUser] = $this->makeClient('alpha', 'alpha@test.local');
         $this->post('/login', ['email' => $clientUser->email, 'password' => 'client1234'])
-            ->assertRedirect(route('client.dashboard'));
-        $this->get('/client')->assertOk()->assertSee('Overview');
-        $this->get('/admin')->assertForbidden();
+            ->assertRedirect()
+            ->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        // Direct actingAs authorization still isolates tenants cleanly
+        $this->actingAs($clientUser)->get('/admin')->assertForbidden();
     }
 
     public function test_admin_can_onboard_stand_only_client_without_card(): void
